@@ -24,6 +24,30 @@
           "value": "递推式从有限个初始计数确定后续所有项，为有限剪切方格条带上的三色缺陷着色提供统一的计数规律。"
         }
       },
+      "review": {
+        "boundary_cases": "The first target index is twelve, whose last lag is three. At one row the strip has only horizontal bonds, and only in-range consecutive rows contribute antidiagonals.",
+        "correspondence": {
+          "conclusion": "The integer value of a(n) equals the stated signed linear combination of a(n-1) through a(n-9).",
+          "correspondence": "The finite filter in HardinA229692.a implements the source count. The unrestricted natural parameter t of wishpool_target_prop gives exactly every source index n = t + 12.",
+          "definitions": "A function on n row indices and six column indices uses three colors. The count filters for two equal-color horizontal or antidiagonal bonds and for the canonical row-major rule.",
+          "hypotheses": "Each counted array has exactly two monochromatic bonds and every occurrence of a color has an earlier occurrence of every smaller color. The recurrence begins at index twelve.",
+          "reviewer": "site-review-U763Mg2sEV_8XI-AlFsqbguzMXn5v_hTKQLICZidtKs",
+          "scope": "This is the A229692 numerical recurrence for six columns, three available colors, two defects and horizontal plus antidiagonal bonds. The author of the OEIS entry is Hardin and TrureTuring supplies the formal proof.",
+          "source_statement": "OEIS A229692 NAME defines the count, OFFSET starts the sequence at one, and FORMULA gives the empirical nine-lag recurrence for every integer index greater than eleven."
+        },
+        "dependencies": "Target.lean imports Mathlib, and it defines the literal enumeration and the proposition internally. The separately pinned TrureTuring reference is used by the proof.",
+        "domains": "Fin n × Fin 6 represents the zero-indexed cells and Fin 3 represents the colors. The natural cardinalities are cast to integers for the equation.",
+        "evidence": {
+          "audit_sha256": "ce0b6920ec96e3ba02372c40be8f8686f464b98e0a6c6bf03750ff18b9c5098d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8e7e9b0c238bd88e4061954a3970ca148fe617f9d0adecffe88efbc6295f80a"
+        },
+        "nonvacuity": "The natural parameter zero requires the actual equation at source index twelve. The row 0, 0, 0, 1, 0, 1 is canonical and has two monochromatic horizontal bonds.",
+        "preparer": "site-publication-9bbe690fc3fefd5f0fcb00360ef776468c74e42f",
+        "reviewer": "site-review-U763Mg2sEV_8XI-AlFsqbguzMXn5v_hTKQLICZidtKs",
+        "source_sha256": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611",
+        "target_digest": "66a5192570b2ff5a88661fefa8b1967d5a7824543efa86b6acd1e1307f690fea"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "9bbe690fc3fefd5f0fcb00360ef776468c74e42f",
         "sha256": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "66a5192570b2ff5a88661fefa8b1967d5a7824543efa86b6acd1e1307f690fea"
     }
   }
