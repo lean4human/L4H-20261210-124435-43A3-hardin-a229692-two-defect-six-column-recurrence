@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124435-43A3-hardin-a229692-two-defect-six-column-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove the empirical OEIS A229692 recurrence for the count $a(n)$ of row-major normalized three-colour arrays with $n$ rows, six columns and exactly two defects. For every integer $n\\ge 12$, the following equality holds in $\\mathbb{Z}$:\n\n$$\n\\begin{aligned}\na(n)={}&75a(n-1)-2145a(n-2)+29368a(n-3)\\\\\n&-205200a(n-4)+803115a(n-5)-1842183a(n-6)\\\\\n&+2460375a(n-7)-1771470a(n-8)+531441a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229692 recurrence for six-column two-defect three-colour arrays",
+          "value": "The recurrence determines all later terms from finitely many earlier counts and gives a uniform enumeration of three-state defective colourings of the finite sheared square-lattice strip."
+        },
+        "zh": {
+          "statement": "证明 OEIS A229692 中针对行优先规范化的 $n$ 行六列、恰有两个缺陷的三色数组计数 $a(n)$ 所给出的经验递推式。对每个整数 $n\\ge 12$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&75a(n-1)-2145a(n-2)+29368a(n-3)\\\\\n&-205200a(n-4)+803115a(n-5)-1842183a(n-6)\\\\\n&+2460375a(n-7)-1771470a(n-8)+531441a(n-9).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229692 递推式（六列二缺陷三色数组）",
+          "value": "递推式从有限个初始计数确定后续所有项，为有限剪切方格条带上的三色缺陷着色提供统一的计数规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A229692, NAME, OFFSET (1,1), FORMULA (the empirical recurrence for n > 11), and AUTHOR (27 September 2013).",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited with the OEIS entry, whose FORMULA labels this recurrence empirical. The fixed TrureTuring theorem HardinA229692Strip.result settles the full range n ≥ 12, with the literal canonical-array count. Its proof is an exact-budget transfer argument with a finite certificate. The precise first appearance date of the empirical formula has not been established from the supplied entry.",
+        "revision": "9bbe690fc3fefd5f0fcb00360ef776468c74e42f",
+        "sha256": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611"
+      },
+      "state": "preparing",
+      "target_digest": "66a5192570b2ff5a88661fefa8b1967d5a7824543efa86b6acd1e1307f690fea"
+    }
+  }
 }
