@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Column values run from zero through five, and row values from zero through n minus one. A one-row array has six cells.",
+      "clause": "array-domain",
+      "conclusion": "The finite filter starts from every array of the given dimensions and takes the cardinality after both counting conditions are imposed.",
+      "definitions": "The source row indices, column indices and colors are represented by Fin n, Fin 6 and Fin 3.",
+      "dependencies": "Finset.univ enumerates the functions on the finite product, and the filter selects the canonical arrays with the required defect count.",
+      "hypotheses": "The OEIS first index is one and the recurrence uses only positive indices. The finite Lean definition also extends to zero rows.",
+      "nonvacuity": "At every positive row count the index product has at least six elements and the color set has three elements.",
+      "quantifiers": "For each positive row count, the source ranges over every function from the product of rows and columns to the color set.",
+      "scope_and_credit": "Hardin’s OEIS NAME fixes six columns and three available colors. Those dimensions apply at every recurrence index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column can be the right endpoint of a horizontal bond or the upper endpoint of an antidiagonal. One row yields zero row transitions.",
+      "clause": "bond-sets",
+      "conclusion": "The row recursion counts every horizontal bond once in its own row and every antidiagonal once at its row transition.",
+      "definitions": "The two images of Fin 5 use (j,j+1) in a row and (j+1,j) across consecutive rows.",
+      "dependencies": "Fin.castSucc preserves the column index and Fin.succ increases it by one. List.ofFn gives the ordered list of rows.",
+      "hypotheses": "The column step is indexed below five, and the upper row of every antidiagonal lies below n minus one.",
+      "nonvacuity": "At twelve rows there are five horizontal bonds per row and five antidiagonals per transition.",
+      "quantifiers": "Horizontal bonds range over every row and adjacent columns. Antidiagonals range over consecutive rows and five column steps.",
+      "scope_and_credit": "Hardin’s NAME prescribes horizontal and antidiagonal bonds. The fixed archive writes the exact endpoint formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-row array is tested using its five horizontal bonds. Every additional row supplies horizontal bonds and a transition.",
+      "clause": "exact-defect-budget",
+      "conclusion": "Each accepted array has exactly two monochromatic bonds and contributes one to the value of a(n).",
+      "definitions": "bondDefects is the cardinality of the edge filter for endpoint equality, and defects sums the counts over rows and row transitions.",
+      "dependencies": "The definition uses the two finite edge sets, color equality, and recursion through the list of rows.",
+      "hypotheses": "The filter requires equality to two together with the independent canonical condition on that same array.",
+      "nonvacuity": "The canonical row 0, 0, 0, 1, 0, 1 has exactly two equal neighboring pairs.",
+      "quantifiers": "For each array the sum counts every permitted bond whose endpoint colors agree.",
+      "scope_and_credit": "The source gives exactly two mistakes and the fixed archive interprets them as equal-color bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell in a nonempty array is zero. If color two occurs, both zero and one must already have occurred.",
+      "clause": "row-major-normalization",
+      "conclusion": "The condition gives the first-occurrence order 0, 1, 2 for the colors used in the particular array.",
+      "definitions": "The index order is lifted from finProdFinEquiv, whose rank is 6i+j. Fin 3 carries the strict numerical color order.",
+      "dependencies": "The Canonical predicate uses the finite product order lifted along finProdFinEquiv and the order on Fin 3.",
+      "hypotheses": "The premise applies when b is smaller than the actual color at the cell. A color higher than all used colors may be absent.",
+      "nonvacuity": "An all-zero array meets the canonical rule, and the canonical row 0, 0, 0, 1, 0, 1 also meets the defect budget.",
+      "quantifiers": "Every cell of color c and every smaller color b require a witness of color b at a strictly earlier cell.",
+      "scope_and_credit": "Hardin’s row-major introduction rule is mirrored by the earlier occurrences quantified in the fixed archive and the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the left index is twelve and the predecessor indices eleven through three are all in the offset-one domain.",
+      "clause": "universal-recurrence",
+      "conclusion": "The nine consecutive lags have signed coefficients 75, -2145, 29368, -205200, 803115, -1842183, 2460375, -1771470, and 531441.",
+      "definitions": "The function a gives the literal filtered cardinality, and the recurrence uses those natural counts as integers.",
+      "dependencies": "The target uses the finite counting definitions and integer operations. The fixed theorem gives the same shifted equality for its matching count.",
+      "hypotheses": "The index condition is n at least twelve. The strip dimensions, bonds, defects and canonical order belong to the definition of a.",
+      "nonvacuity": "The target requires an integer equality at the permitted parameter zero and at every greater parameter.",
+      "quantifiers": "Every integer n greater than eleven occurs exactly once as t + 12 for the unrestricted natural binder t.",
+      "scope_and_credit": "A229692 credits Hardin for the entry and labels the formula empirical. The fixed TrureTuring declaration proves the entire stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8e7e9b0c238bd88e4061954a3970ca148fe617f9d0adecffe88efbc6295f80a",
+  "repository": "lean4human/L4H-20261210-124435-43A3-hardin-a229692-two-defect-six-column-recurrence",
+  "reviewer_operation": "site-review-U763Mg2sEV_8XI-AlFsqbguzMXn5v_hTKQLICZidtKs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the full OEIS NAME, OFFSET and empirical FORMULA. They cover the row, column and color domains, both bond families, the exact defect budget, the canonical order, the entire permitted index range and every signed recurrence term. The AUTHOR identifies Hardin as the entry credit and the fixed archive identifies the formal proof by TrureTuring.",
+  "source_digest": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611",
+  "target_id": "proposition"
+}

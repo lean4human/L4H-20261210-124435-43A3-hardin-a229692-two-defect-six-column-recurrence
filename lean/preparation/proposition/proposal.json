@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, consider arrays $f:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,5\\}\\to\\{0,1,2\\}$.",
+      "id": "array-domain",
+      "lean_fragment": "Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds are the horizontal pairs $(i,j),(i,j+1)$ for $0\\le i<n$ and $0\\le j<5$, and the antidiagonal pairs $(i,j+1),(i+1,j)$ for $0\\le i<n-1$ and $0\\le j<5$.",
+      "id": "bond-sets",
+      "lean_fragment": "def HardinA229692.horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\ndef HardinA229692.antidiagonal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each bond with equal endpoint colours counts as one defect. Count only arrays with exactly two defects.",
+      "id": "exact-defect-budget",
+      "lean_fragment": "HardinA229692.defects HardinA229692.horizontal HardinA229692.antidiagonal (List.ofFn fun i j => A (i, j)) = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order, of rank $6i+j$, every occurrence of a colour $c$ must have an earlier occurrence of every colour $b<c$. A colour may be absent.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def HardinA229692.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\ndef HardinA229692.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 6 → Fin 3 =>\n    @HardinA229692.Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229692.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>\n    HardinA229692.defects HardinA229692.horizontal HardinA229692.antidiagonal (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@HardinA229692.Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 12$, the following equality holds in $\\mathbb{Z}$:\n\n$$\n\\begin{aligned}\na(n)={}&75a(n-1)-2145a(n-2)+29368a(n-3)\\\\\n&-205200a(n-4)+803115a(n-5)-1842183a(n-6)\\\\\n&+2460375a(n-7)-1771470a(n-8)+531441a(n-9).\n\\end{aligned}\n$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229692.a (n + 12) : ℤ) = 75 * HardinA229692.a (n + 11) - 2145 * HardinA229692.a (n + 10)\n      + 29368 * HardinA229692.a (n + 9) - 205200 * HardinA229692.a (n + 8)\n      + 803115 * HardinA229692.a (n + 7) - 1842183 * HardinA229692.a (n + 6)\n      + 2460375 * HardinA229692.a (n + 5) - 1771470 * HardinA229692.a (n + 4)\n      + 531441 * HardinA229692.a (n + 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9bbe690fc3fefd5f0fcb00360ef776468c74e42f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the literal canonical array count and states the signed recurrence at every source index from twelve onward.",
+      "credit": "OEIS credits R. H. Hardin for the entry on 27 September 2013 and labels the recurrence empirical. TrureTuring supplies the full formal proof in HardinA229692Strip.result.",
+      "motivation": "The nine-lag recurrence determines all later counts of normalized two-defect colourings from finitely many preceding counts.",
+      "statement": "Prove the empirical OEIS A229692 recurrence for the count $a(n)$ of row-major normalized three-colour arrays with $n$ rows, six columns and exactly two defects. For every integer $n\\ge 12$, the following equality holds in $\\mathbb{Z}$:\n\n$$\n\\begin{aligned}\na(n)={}&75a(n-1)-2145a(n-2)+29368a(n-3)\\\\\n&-205200a(n-4)+803115a(n-5)-1842183a(n-6)\\\\\n&+2460375a(n-7)-1771470a(n-8)+531441a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A229692 recurrence for six-column two-defect three-colour arrays"
+    },
+    "zh": {
+      "contribution": "Lean 用有限集合过滤定义数组计数，并在整数环中陈述从第十二项起成立的九项滞后递推。",
+      "credit": "OEIS 将该条目署名给 R. H. Hardin，日期为 2013 年 9 月 27 日，并将递推标为经验公式。TrureTuring 的固定声明 HardinA229692Strip.result 给出完整形式化证明。",
+      "motivation": "九项滞后递推可从有限个计数确定后续各项，刻画六列条带上规范化二缺陷着色的计数。",
+      "statement": "证明 OEIS A229692 中针对行优先规范化的 $n$ 行六列、恰有两个缺陷的三色数组计数 $a(n)$ 所给出的经验递推式。对每个整数 $n\\ge 12$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$\n\\begin{aligned}\na(n)={}&75a(n-1)-2145a(n-2)+29368a(n-3)\\\\\n&-205200a(n-4)+803115a(n-5)-1842183a(n-6)\\\\\n&+2460375a(n-7)-1771470a(n-8)+531441a(n-9).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229692 递推式（六列二缺陷三色数组）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124435-43A3-hardin-a229692-two-defect-six-column-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first target index is twelve, whose last lag is three. At one row the strip has only horizontal bonds, and only in-range consecutive rows contribute antidiagonals.",
+    "correspondence": {
+      "conclusion": "The integer value of a(n) equals the stated signed linear combination of a(n-1) through a(n-9).",
+      "correspondence": "The finite filter in HardinA229692.a implements the source count. The unrestricted natural parameter t of wishpool_target_prop gives exactly every source index n = t + 12.",
+      "definitions": "A function on n row indices and six column indices uses three colors. The count filters for two equal-color horizontal or antidiagonal bonds and for the canonical row-major rule.",
+      "hypotheses": "Each counted array has exactly two monochromatic bonds and every occurrence of a color has an earlier occurrence of every smaller color. The recurrence begins at index twelve.",
+      "reviewer": "site-review-U763Mg2sEV_8XI-AlFsqbguzMXn5v_hTKQLICZidtKs",
+      "scope": "This is the A229692 numerical recurrence for six columns, three available colors, two defects and horizontal plus antidiagonal bonds. The author of the OEIS entry is Hardin and TrureTuring supplies the formal proof.",
+      "source_statement": "OEIS A229692 NAME defines the count, OFFSET starts the sequence at one, and FORMULA gives the empirical nine-lag recurrence for every integer index greater than eleven."
+    },
+    "dependencies": "Target.lean imports Mathlib, and it defines the literal enumeration and the proposition internally. The separately pinned TrureTuring reference is used by the proof.",
+    "domains": "Fin n × Fin 6 represents the zero-indexed cells and Fin 3 represents the colors. The natural cardinalities are cast to integers for the equation.",
+    "nonvacuity": "The natural parameter zero requires the actual equation at source index twelve. The row 0, 0, 0, 1, 0, 1 is canonical and has two monochromatic horizontal bonds.",
+    "preparer": "site-publication-9bbe690fc3fefd5f0fcb00360ef776468c74e42f",
+    "reviewer": "site-review-U763Mg2sEV_8XI-AlFsqbguzMXn5v_hTKQLICZidtKs",
+    "source_sha256": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611",
+    "target_digest": "66a5192570b2ff5a88661fefa8b1967d5a7824543efa86b6acd1e1307f690fea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229692, NAME, OFFSET (1,1), FORMULA (the empirical recurrence for n > 11), and AUTHOR (27 September 2013).",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited with the OEIS entry, whose FORMULA labels this recurrence empirical. The fixed TrureTuring theorem HardinA229692Strip.result settles the full range n ≥ 12, with the literal canonical-array count. Its proof is an exact-budget transfer argument with a finite certificate. The precise first appearance date of the empirical formula has not been established from the supplied entry.",
+    "revision": "9bbe690fc3fefd5f0fcb00360ef776468c74e42f",
+    "sha256": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611"
+  },
+  "source_digest": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611",
+  "sources": {
+    "README.md": {
+      "sha256": "bdbdaad406b36ba3d4ddcbf945e017cc633ff17da1c1b8e949aa86e4c0984611"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229692.Row (q k : ℕ) := Fin k → Fin q\n\ndef HardinA229692.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k)) (r t : HardinA229692.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229692.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : HardinA229692.Row q k → List (HardinA229692.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229692.bondDefects V r t + HardinA229692.bondDefects H t t + HardinA229692.tailDefects H V t ts\n\ndef HardinA229692.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) : List (HardinA229692.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229692.bondDefects H r r + HardinA229692.tailDefects H V r rs\n\ndef HardinA229692.horizontal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.castSucc, j.succ)\ndef HardinA229692.antidiagonal : Finset (Fin 6 × Fin 6) :=\n  Finset.univ.image fun j : Fin 5 => (j.succ, j.castSucc)\n\ndef HardinA229692.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\ndef HardinA229692.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 6 → Fin 3 =>\n    @HardinA229692.Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229692.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 6 → Fin 3 =>\n    HardinA229692.defects HardinA229692.horizontal HardinA229692.antidiagonal (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@HardinA229692.Canonical (Fin n × Fin 6)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229692.a (n + 12) : ℤ) = 75 * HardinA229692.a (n + 11) - 2145 * HardinA229692.a (n + 10)\n      + 29368 * HardinA229692.a (n + 9) - 205200 * HardinA229692.a (n + 8)\n      + 803115 * HardinA229692.a (n + 7) - 1842183 * HardinA229692.a (n + 6)\n      + 2460375 * HardinA229692.a (n + 5) - 1771470 * HardinA229692.a (n + 4)\n      + 531441 * HardinA229692.a (n + 3)\n",
+    "state": "preparing",
+    "target_digest": "66a5192570b2ff5a88661fefa8b1967d5a7824543efa86b6acd1e1307f690fea"
+  },
+  "target_id": "proposition"
+}
